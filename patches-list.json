@@ -377,6 +377,40 @@
       "options": []
     },
     {
+      "name": "Search interest feed",
+      "description": "Mixes posts from your searches into the For You feed.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tiktok.tv",
+          "name": "TikTok TV",
+          "description": "Patches TikTok TV for the live TikTok backend.",
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "12.3.7.1",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": "The newest TikTok TV build served by APKMirror. Every committed patch matches the stock 12.3.7.1 .apkm and has run on a 32-bit TV device. Experimental while the login work is unfinished."
+            },
+            {
+              "version": "12.3.4.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": "The armv7 build these patches were developed and runtime-verified on."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show TikTok Lite content",
       "description": "Reports the TikTok Lite app id on the wire and targets the live feed endpoint, so the server serves TikTok content instead of the retired TV feed.",
       "default": true,

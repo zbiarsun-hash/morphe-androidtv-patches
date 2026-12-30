@@ -26,9 +26,9 @@ TikTok TV Patches that revive the apps by using TikTok Lite endpoint.
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0](https://github.com/dzungtvd/morphe-androidtv-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;13 patches total
+> **[v1.0.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;14 patches total
 <details open>
-<summary>📺 TikTok TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;13 patches</summary>
+<summary>📺 TikTok TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
 <br>
 
 **Package name:** `com.tiktok.tv`
@@ -52,6 +52,7 @@ TikTok TV Patches that revive the apps by using TikTok Lite endpoint.
 | [Remove feed ads](#remove-feed-ads) | Drops the ad posts TikTok Lite puts in the feed, search, category and profile responses, which the TV app otherwise plays as ordinary videos. |  |
 | [Render Lite image posts](#render-lite-image-posts) | Shows the pictures of a TikTok Lite image post instead of a black player, which the TV app cannot render at all. |  |
 | [Render Lite subtitles](#render-lite-subtitles) | Adds the subtitles button to the player's floating row and draws the post's captions over the video, with SmartTube-style presets, size and position settings in the More pane. |  |
+| [Search interest feed](#search-interest-feed) | Mixes posts from your searches into the For You feed. |  |
 | [Show TikTok Lite content](#show-tiktok-lite-content) | Reports the TikTok Lite app id on the wire and targets the live feed endpoint, so the server serves TikTok content instead of the retired TV feed. | • Wire app id<br>• Wire app name<br>• Feed endpoint |
 | [Translate comments and captions](#translate-comments-and-captions) | Adds TikTok's Aa translation panel to More — always translate comments, a do-not-translate list, the target language and also-translate-caption — and renders a dimmed "Translated from …" line under translated comments and above translated captions. |  |
 
