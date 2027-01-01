@@ -98,17 +98,17 @@ val personalizeFeedPatch = bytecodePatch(
                     "invoke-static {v0}, $PERSONALIZER->shortCircuitDigg(Ljava/lang/Object;)Ljava/lang/Object;",
                 )
                 method.addInstruction(3, "move-result-object v1")
-                method.addInstruction(4, "if-eqz v1, :short_circuit_continue")
-                method.addInstruction(5, "return-object v1")
-                method.addInstruction(6, ":short_circuit_continue")
-                // --- end experimental short-circuit block ---
-
                 method.addInstruction(
-                    7,
-                    "invoke-static {v0}, $PERSONALIZER->captureRequest(Ljava/lang/Object;)V",
+                    4,
+                    """
+                    if-eqz v1, :short_circuit_continue
+                    return-object v1
+                    :short_circuit_continue
+                    invoke-static {v0}, $PERSONALIZER->captureRequest(Ljava/lang/Object;)V
+                    """.trimIndent(),
                 )
+                // --- end experimental short-circuit block ---
             }
         }
     }
-    
 }
