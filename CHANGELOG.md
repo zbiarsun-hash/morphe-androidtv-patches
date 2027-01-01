@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/compare/v1.1.0...v1.2.0) (2027-01-01)
+
+### ✨ New Features
+
+* add personalize feed patch ([7b66580](https://github.com/zbiarsun-hash/morphe-androidtv-patches/commit/7b6658053a0eae626553b8132f11620b67b096e0))
+
 ## [1.1.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/compare/v1.0.0...v1.1.0) (2027-01-01)
 
 ### ✨ New Features

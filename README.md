@@ -26,7 +26,7 @@ TikTok TV Patches that revive the apps by using TikTok Lite endpoint.
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.1.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
+> **[v1.2.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
 <details open>
 <summary>📺 TikTok TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;15 patches</summary>
 <br>
