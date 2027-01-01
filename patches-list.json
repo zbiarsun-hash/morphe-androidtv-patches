@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
     {
       "name": "Debug search logging",
@@ -142,6 +142,40 @@
       "name": "Nested comment replies",
       "description": "Shows a comment's reply count in the row and opens its replies in a SmartTube-style sub-pane on CENTER, with BACK returning to the comment list. Fully D-pad operable.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tiktok.tv",
+          "name": "TikTok TV",
+          "description": "Patches TikTok TV for the live TikTok backend.",
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "12.3.7.1",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": "The newest TikTok TV build served by APKMirror. Every committed patch matches the stock 12.3.7.1 .apkm and has run on a 32-bit TV device. Experimental while the login work is unfinished."
+            },
+            {
+              "version": "12.3.4.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": "The armv7 build these patches were developed and runtime-verified on."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Personalize feed (local, no login)",
+      "description": "Reorders the feed/search responses the server already sent toward what this device has searched for and liked, entirely on-device. Optional Supabase mirror is off by default — see FeedPersonalizer's SUPABASE_* constants.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

@@ -26,9 +26,9 @@ TikTok TV Patches that revive the apps by using TikTok Lite endpoint.
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;14 patches total
+> **[v1.1.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
 <details open>
-<summary>📺 TikTok TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;14 patches</summary>
+<summary>📺 TikTok TV (Android TV)&nbsp;&nbsp;•&nbsp;&nbsp;15 patches</summary>
 <br>
 
 **Package name:** `com.tiktok.tv`
@@ -46,6 +46,7 @@ TikTok TV Patches that revive the apps by using TikTok Lite endpoint.
 | [Fix TikTok TV identity](#fix-tiktok-tv-identity) | Re-tags the search and profile requests with the TikTok TV app id, which those backends require, while the feed keeps the TikTok Lite id that it is only served under; empty risk-engine answers are retried. |  |
 | [Fix TikTok TV profiles](#fix-tiktok-tv-profiles) | Sends profile-head and video-grid requests to the live TikTok Lite endpoints instead of the retired TV profile backend. |  |
 | [Nested comment replies](#nested-comment-replies) | Shows a comment's reply count in the row and opens its replies in a SmartTube-style sub-pane on CENTER, with BACK returning to the comment list. Fully D-pad operable. |  |
+| [Personalize feed (local, no login)](#personalize-feed-local-no-login) | Reorders the feed/search responses the server already sent toward what this device has searched for and liked, entirely on-device. Optional Supabase mirror is off by default — see FeedPersonalizer's SUPABASE_* constants. |  |
 | [Play in background](#play-in-background) | Adds a More-pane Off / Only audio choice that keeps the current post playing when the TV app is backgrounded. |  |
 | [Playback speed](#playback-speed) | Adds 2x, 1.5x, 1x and 0.5x playback to the player's More pane, applied with the same TTVideoEngine.setPlaybackParams call TikTok Lite uses. |  |
 | [Remove TV sidebar categories](#remove-tv-sidebar-categories) | Empties the TV category lists so the sidebar only shows Search, For You, and Following, like TikTok Lite. |  |
