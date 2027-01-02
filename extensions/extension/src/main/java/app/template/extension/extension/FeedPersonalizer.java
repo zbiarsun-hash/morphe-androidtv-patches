@@ -279,6 +279,30 @@ public class FeedPersonalizer {
         }
     }
 
+    /**
+     * Safe, non-network entry point: called unconditionally (no branching bytecode needed) from
+     * the same static helper that fires the fire-and-forget digg request
+     * (com.ss.android.ugc.aweme.tv.feed.fragment.interaction.b.a(String, int)). That method
+     * takes only a String and an int, so the patch wiring it up reuses the exact
+     * parameterRegister() helper already proven safe by the re-ranking patch — no new risk.
+     *
+     * type follows the real digg endpoint's convention confirmed via FeedApi.kt: 1 = like,
+     * 0 = unlike. An unlike is simply not scored (never scored negative) rather than ignored
+     * outright, since the caller may later like it again.
+     */
+    public static void recordLikeSignal(String awemeId, int type) {
+        try {
+            if (type == 0 || awemeId == null) return;
+            String bucketSignal = sSeenItemBuckets.get(awemeId);
+            if (bucketSignal == null) {
+                bucketSignal = sLastSearchQuery != null ? sLastSearchQuery : "unknown";
+            }
+            recordInteraction(InteractionKind.LIKE, awemeId, bucketSignal);
+        } catch (Throwable throwable) {
+            Log.i(TAG, "recordLikeSignal failed: " + throwable.getClass().getSimpleName());
+        }
+    }
+
     private enum InteractionKind { LIKE, SAVE }
 
     private static final class ItemSignal {
