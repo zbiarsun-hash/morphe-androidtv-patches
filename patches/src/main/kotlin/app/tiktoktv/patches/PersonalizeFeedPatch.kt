@@ -8,8 +8,9 @@ import com.android.tools.smali.dexlib2.iface.Method
 private const val FEED_ITEM_LIST = "Lcom/ss/android/ugc/aweme/feed/model/FeedItemList;"
 private const val AWE_ME_LIST = "Ljava/util/List;"
 private const val PERSONALIZER = "Lapp/template/extension/extension/FeedPersonalizer;"
-private const val CALL_SERVER_INTERCEPTOR = "Lcom/bytedance/retrofit2/CallServerInterceptor;"
-private const val CHAIN = "Lcom/bytedance/retrofit2/d/a\$a;"
+
+/** The static helper that fires the real (fire-and-forget) digg request — confirmed via jadx. */
+private const val DIGG_HELPER = "Lcom/ss/android/ugc/aweme/tv/feed/fragment/interaction/b;"
 
 /** Same response sinks RemoveFeedAdsPatch already instruments — real, exercised call sites. */
 private val RESPONSE_SINKS = listOf(
@@ -67,47 +68,24 @@ val personalizeFeedPatch = bytecodePatch(
             }
         }
 
-        // Step 2: capture search keywords and like/favorite actions from the same interceptor the
-        //    opt-in "Debug search logging" patch already reads requests from.
-        //
-        // EXPERIMENTAL, not verified by a real build: everything above this point (re-ranking,
-        // request capture) matches the single-instruction, no-branching style every other patch
-        // in this repo uses, and is low-risk. The digg short-circuit below needs an actual
-        // conditional return (if the request is a like and we answered locally, return that
-        // answer instead of falling through to the real network call), which this repo's own
-        // patches never do anywhere — there's no working example here to copy the branching
-        // style from. addInstruction() takes one instruction per call, and it is not confirmed
-        // that labels (":short_circuit_continue") resolve correctly across several separate
-        // addInstruction() calls the way they would in a single smali file assembled at once.
-        // If this block fails to build: delete it (down to the closing "}" noted below) and
-        // keep everything above — re-ranking and signal capture both work independently of it.
-        // If it builds but the app crashes immediately on any network activity: the branch
-        // target was likely wrong; same rollback applies.
-        mutableClassDefBy(CALL_SERVER_INTERCEPTOR).methods.forEach { method ->
-            if (method.name == "intercept" && method.parameterTypes == listOf(CHAIN)) {
-                // request = chain.request()
+        // Step 2: record a like signal into the local interest model. This targets
+        // com.ss.android.ugc.aweme.tv.feed.fragment.interaction.b.a(String awemeId, int type) —
+        // the static helper that fires the real (fire-and-forget, result-ignored) digg request.
+        // It's a plain static method with two simple parameters (String, int), so this reuses
+        // the exact same parameterRegister()-based, single-unconditional-instruction pattern as
+        // Step 1 above — no branching, no label, nothing new added beyond what's already proven
+        // safe in this repo. (An earlier attempt to short-circuit the low-level, shared
+        // CallServerInterceptor class with a conditional return crashed the whole app at launch
+        // with a VerifyError — see CHANGELOG/commit history. That approach is not used here.)
+        mutableClassDefBy(DIGG_HELPER).methods.forEach { method ->
+            if (method.name == "a" && method.parameterTypes == listOf("Ljava/lang/String;", "I")) {
+                val strRegister = method.parameterRegister(0)
+                val intRegister = method.parameterRegister(1)
                 method.addInstruction(
                     0,
-                    "invoke-interface {p1}, $CHAIN->a()Lcom/bytedance/retrofit2/b/c;",
+                    "invoke-static {v$strRegister, v$intRegister}, " +
+                        "$PERSONALIZER->recordLikeSignal(Ljava/lang/String;I)V",
                 )
-                method.addInstruction(1, "move-result-object v0")
-
-                // --- begin experimental short-circuit block (see note above) ---
-                method.addInstruction(
-                    2,
-                    "invoke-static {v0}, $PERSONALIZER->shortCircuitDigg(Ljava/lang/Object;)Ljava/lang/Object;",
-                )
-                method.addInstruction(3, "move-result-object v1")
-                method.addInstruction(
-                    4,
-                    """
-                    if-eqz v1, :short_circuit_continue
-                    return-object v1
-                    :short_circuit_continue
-                    invoke-static {v0}, $PERSONALIZER->captureRequest(Ljava/lang/Object;)V
-                    """.trimIndent(),
-                )
-                // --- end experimental short-circuit block ---
             }
         }
     }
