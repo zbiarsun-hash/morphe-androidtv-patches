@@ -1,3 +1,10 @@
+## [1.2.1](https://github.com/zbiarsun-hash/morphe-androidtv-patches/compare/v1.2.0...v1.2.1) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* **patches:** replace digg short-circuit with safe like-signal hook ([44dfe93](https://github.com/zbiarsun-hash/morphe-androidtv-patches/commit/44dfe9325802f540f476511f4631e077991eff53))
+* **patches:** replace digg short-circuit with safe like-signal hook ([0fee8eb](https://github.com/zbiarsun-hash/morphe-androidtv-patches/commit/0fee8ebc86f439079c1f621f34dc1d51a6d93451))
+
 ## [1.2.0](https://github.com/zbiarsun-hash/morphe-androidtv-patches/compare/v1.1.0...v1.2.0) (2027-01-01)
 
 ### ✨ New Features
